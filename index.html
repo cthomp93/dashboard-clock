@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Operations Dashboard Clock</title>
+
+<style>
+body {
+    margin: 0;
+    background: #474C55;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #D11947;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.time {
+    font-size: 100px;
+    font-weight: 700;
+    line-height: 1;
+    color: white;
+}
+
+.date {
+    font-size: 30px;
+    margin-top: 18px;
+    color: #D11947;
+    font-weight: 500;
+}
+
+.zone {
+    font-size: 18px;
+    margin-top: 12px;
+    color: #C9CDD3;
+    letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo">OPERATIONS DASHBOARD</div>
+
+<div class="time" id="clock"></div>
+
+<div class="date" id="date"></div>
+
+<div class="zone">CENTRAL TIME</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    const timeOptions = {
+        hour: 'numeric',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+    };
+
+    const dateOptions = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    };
+
+    document.getElementById('clock').innerHTML =
+        now.toLocaleTimeString('en-US', timeOptions);
+
+    document.getElementById('date').innerHTML =
+        now.toLocaleDateString('en-US', dateOptions);
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
